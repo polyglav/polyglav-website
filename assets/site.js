@@ -94,6 +94,8 @@
     }
   };
 
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
   function fallbackCopy(text) {
     var area = document.createElement('textarea');
     area.value = text;
@@ -278,8 +280,6 @@
     var started = false;
 
     function wait(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
-
-    function pad(n) { return (n < 10 ? '0' : '') + n; }
 
     function row(kind, text, glyph) {
       var line = document.createElement('div');
