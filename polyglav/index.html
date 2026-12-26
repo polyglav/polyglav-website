@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polyglav - one agent, many heads</title>
+<meta name="description" content="Polyglav is a terminal-native, headless AI agent core that splits an outcome across specialists and runs unattended on your server. Zero dependencies, local-first, permission controlled.">
+<link rel="canonical" href="https://polyglav.com/polyglav/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://polyglav.com/polyglav/">
+<meta property="og:title" content="Polyglav - one agent, many heads">
+<meta property="og:description" content="A terminal-native, headless agent core that splits an outcome across specialists and runs unattended. Zero dependencies, local-first, permission controlled.">
+<meta property="og:image" content="https://polyglav.com/assets/og/polyglav.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Polyglav - one agent, many heads">
+<meta name="twitter:description" content="A terminal-native, headless agent core that splits an outcome across specialists and runs unattended.">
+<meta name="twitter:image" content="https://polyglav.com/assets/og/polyglav.png">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body id="top" class="page-polyglav">
+<a class="skip" href="#main">Skip to content</a>
+<svg class="icon-sprite" aria-hidden="true" focusable="false"><symbol id="icon-external" viewBox="0 0 16 16" fill="currentColor"><path d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5z"/><path d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0v-5z"/></symbol></svg>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="/" aria-label="Polyglav home">
+      <span class="mark"><img src="/assets/logo.svg" alt="" width="30" height="30"></span>
+      <span class="wordmark">polyglav</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/polyglav/" aria-current="page">Polyglav</a>
+      <a href="/hub/">Hub</a>
+      <a href="/docs/">Docs</a>
+    </nav>
+    <div class="head-actions">
+      <details class="nav-mobile">
+        <summary>Menu</summary>
+        <nav class="nav-mobile-panel" aria-label="Sections">
+          <a href="/polyglav/">Polyglav</a>
+          <a href="/hub/">Hub</a>
+          <a href="/docs/">Docs</a>
+          <a href="https://polyglav.com/hub/demo/" target="_blank" rel="noopener"><svg class="ext-icon" aria-hidden="true"><use href="#icon-external"></use></svg>Hub demo</a>
+          <a href="https://github.com/polyglav" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </details>
+      <a class="github-link" href="https://github.com/polyglav" target="_blank" rel="noopener" aria-label="Polyglav on GitHub"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a>
+      <a class="btn btn-sm head-demo" href="https://polyglav.com/hub/demo/" target="_blank" rel="noopener">Hub demo <svg class="ext-icon" aria-hidden="true"><use href="#icon-external"></use></svg></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <p class="hero-eyebrow">Lightweight agent core</p>
+    <h1>One agent,<br>many heads.</h1>
+    <p class="hero-position">Your harness is the cockpit now.<br>Polyglav is the engine you own and leave running.</p>
+
+    <div class="install-wrap" id="install" data-install="polyglav" data-default="curl">
+      <p class="install-label">Install</p>
+      <div class="install">
+        <div class="install-head">
+          <div class="install-tabs" role="tablist" aria-label="Install method">
+            <button class="install-tab" type="button" role="tab" id="p-tab-curl" aria-controls="p-install-panel" aria-selected="true" tabindex="0" data-key="curl">curl</button>
+            <button class="install-tab" type="button" role="tab" id="p-tab-docker" aria-controls="p-install-panel" aria-selected="false" tabindex="-1" data-key="docker">docker</button>
+            <button class="install-tab" type="button" role="tab" id="p-tab-pip" aria-controls="p-install-panel" aria-selected="false" tabindex="-1" data-key="pip">pip</button>
+            <button class="install-tab" type="button" role="tab" id="p-tab-pipx" aria-controls="p-install-panel" aria-selected="false" tabindex="-1" data-key="pipx">pipx</button>
+            <button class="install-tab" type="button" role="tab" id="p-tab-source" aria-controls="p-install-panel" aria-selected="false" tabindex="-1" data-key="source">source</button>
+            <button class="install-tab" type="button" role="tab" id="p-tab-uv" aria-controls="p-install-panel" aria-selected="false" tabindex="-1" data-key="uv">uv</button>
+          </div>
+          <button class="copy-btn" type="button" data-install-copy>Copy</button>
+        </div>
+        <div class="install-panel" id="p-install-panel" role="tabpanel" aria-labelledby="p-tab-curl" tabindex="0">
+          <code data-install-cmd>curl -fsSL https://raw.githubusercontent.com/polyglav/polyglav/refs/heads/main/install.sh | sh
+polyglav</code>
+        </div>
+      </div>
+      <p class="install-note" data-install-note>Installs with uv or pipx when available, otherwise pip. Adds pip or Windows readline support when missing.</p>
+      <p class="install-link"><a class="text-link" href="https://github.com/polyglav/polyglav/blob/main/INSTALL.md" target="_blank" rel="noopener">Full install guide <svg class="ext-icon" aria-hidden="true"><use href="#icon-external"></use></svg></a></p>
+    </div>
+
+    <ul class="hero-meta">
+      <li>Headless</li>
+      <li>Local-first</li>
+      <li>MIT licensed</li>
+      <li>Zero dependencies</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01 / WHY POLYGLAV</span>
+      <h2>Built to be boring<br>where it matters.</h2>
+      <p>No browser, no account, no dependency tree. A small core you can read, with every action on the record.</p>
+    </div>
+
+    <div class="features">
+      <article class="feature">
+        <span class="box-label" aria-hidden="true">STRUCTURED</span>
+        <h3>Compose a team</h3>
+        <p>Ask for an outcome, split it across specialist roles. Run them sequentially, or manage hierarchically when the work needs it.</p>
+      </article>
+      <article class="feature">
+        <span class="box-label" aria-hidden="true">AUTOMATED</span>
+        <h3>Unattended by design</h3>
+        <p>Wait for the end result, put it on a server with a schedule, or run it as a fleet. Results land in append-only logs and optional webhook reports.</p>
+      </article>
+      <article class="feature">
+        <span class="box-label" aria-hidden="true">SECURE</span>
+        <h3>Safe by default</h3>
+        <p>Allow, ask, or deny by tool and category. File access outside the project is scoped, and every action lands in the session log.</p>
+      </article>
+      <article class="feature">
+        <span class="box-label" aria-hidden="true">LIGHTWEIGHT</span>
+        <h3>Zero dependencies</h3>
+        <p>Pure Python standard library, no supply chain, and local-first. Keys, sessions, roles, and config stay on disk as text, with any provider you choose.</p>
+      </article>
+    </div>
+
+    <p class="works-with"><strong>Works with</strong> Anthropic, OpenAI, Groq, Ollama, OpenCode, and any OpenAI-compatible cloud or local endpoint.</p>
+  </div>
+</section>
+
+<section class="sec" id="use-cases">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02 / USE CASES</span>
+      <h2>The same prompt,<br>pointed at real work.</h2>
+      <p>Pick a scenario. It plays a condensed session: a prompt or command, the specialists it brings in, the steps it takes, and the result it hands back.</p>
+    </div>
+
+    <div class="usecases" data-player="polyglav">
+      <div>
+        <div class="scenes" role="group" aria-label="Use cases">
+          <button class="scene-btn" type="button" aria-pressed="true" data-scene="team"><span class="n" aria-hidden="true">01</span><span>Create a team</span></button>
+          <button class="scene-btn" type="button" aria-pressed="false" data-scene="ship"><span class="n" aria-hidden="true">02</span><span>Ship a change</span></button>
+          <button class="scene-btn" type="button" aria-pressed="false" data-scene="plan"><span class="n" aria-hidden="true">03</span><span>Plan a long run</span></button>
+          <button class="scene-btn" type="button" aria-pressed="false" data-scene="jobs"><span class="n" aria-hidden="true">04</span><span>Leave it running</span></button>
+          <button class="scene-btn" type="button" aria-pressed="false" data-scene="fleet"><span class="n" aria-hidden="true">05</span><span>Run many agents</span></button>
+        </div>
+        <p class="scene-desc">One request becomes a hierarchical team of four roles, created through the catalog.</p>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="term is-read">
+          <div class="term-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="term-title">~/demo:main</span>
+            <span class="term-tag">01 / 05</span>
+          </div>
+          <div class="term-body" aria-hidden="true"></div>
+          <div class="term-progress" aria-hidden="true"><span></span></div>
+        </div>
+        <p class="sr-only term-summary" role="status" aria-live="polite"></p>
+        <noscript><p class="scene-note">Enable JavaScript to watch the session play. The written use cases are in the documentation.</p></noscript>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03 / HOW IT WORKS</span>
+      <h2>Ask once.<br>It does the handoffs.</h2>
+      <p>One loop, one stream, one prompt. Specialists run one after another in the same process, each with its own context and permissions.</p>
+    </div>
+
+    <ol class="how">
+      <li>
+        <span class="box-label">ASK</span>
+        <h3>Start with one outcome</h3>
+        <p>Describe an outcome in one sentence, the way you would to a colleague.</p>
+      </li>
+      <li>
+        <span class="box-label">COMPOSE</span>
+        <h3>Design the team</h3>
+        <p>For bigger work it designs a small team and the order its members run in.</p>
+      </li>
+      <li>
+        <span class="box-label">RUN</span>
+        <h3>Give each stage its own scope</h3>
+        <p>Each stage gets its own context, tool access, model, and session.</p>
+      </li>
+      <li>
+        <span class="box-label">CONTINUE</span>
+        <h3>Carry every result forward</h3>
+        <p>Every result feeds the next specialist, without switching windows.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="run-anywhere">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">04 / RUN IT ANYWHERE</span>
+      <h2>The UI is optional.</h2>
+      <p>Polyglav is the worker, not the window. Give it a project, a permission boundary, and a schedule, and it keeps working after the window closes.</p>
+    </div>
+
+    <div class="iface-flow">
+      <div class="iface-node">
+        <span class="box-label">INTERFACE</span>
+        <h3>Terminal, IDE, web UI, or another agent</h3>
+        <p>Use the REPL, a script, an editor, or a UI built by someone else.</p>
+      </div>
+      <div class="iface-node">
+        <span class="box-label">CONTRACT</span>
+        <h3>CLI, HTTP API, MCP</h3>
+        <p>Full turns, direct tools, sessions, and control.</p>
+      </div>
+      <div class="iface-node">
+        <span class="box-label">WORKER</span>
+        <h3>One runtime</h3>
+        <p>Roles, teams, jobs, fleet, and append-only logs.</p>
+      </div>
+      <div class="iface-node">
+        <span class="box-label">CATALOG</span>
+        <h3>It configures itself</h3>
+        <p>In write mode, the assistant creates roles, teams, and skills through the catalog. The caller can do the same.</p>
+      </div>
+      <div class="iface-node">
+        <span class="box-label">HEADLESS</span>
+        <h3>The UI can close</h3>
+        <p>The server, scheduler, and fleet keep running after the window closes.</p>
+      </div>
+      <div class="iface-node">
+        <span class="box-label">POLICY</span>
+        <h3>The policy travels</h3>
+        <p>The same mode and tool policy apply to every caller, whichever interface starts the work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-tight" id="hub">
+  <div class="wrap crosslink">
+    <div>
+      <span class="sec-num">05 / TEAM WORKSPACE</span>
+      <h2 class="crosslink-title">Need a shared place for the team?</h2>
+      <p>Polyglav Hub puts Polyglav at the center of a self-hosted workspace with Pages, Databases, and one login for your team.</p>
+    </div>
+    <div class="hero-actions">
+      <a class="btn" href="/hub/">Explore Polyglav Hub</a>
+      <a class="btn btn-ghost" href="https://polyglav.com/hub/demo/" target="_blank" rel="noopener">Open the Hub demo <svg class="ext-icon" aria-hidden="true"><use href="#icon-external"></use></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap cta-in">
+    <h2>Start at one prompt.<br>Let it work.</h2>
+    <p>Point it at your project and describe what you want finished. Then schedule it, serve it, or put it in a fleet.</p>
+    <div class="cta-actions">
+      <a class="btn" href="https://github.com/polyglav/polyglav" target="_blank" rel="noopener">View on GitHub</a>
+      <a class="btn btn-ghost" href="https://polyglav.github.io/polyglav/" target="_blank" rel="noopener">Read the docs <svg class="ext-icon" aria-hidden="true"><use href="#icon-external"></use></svg></a>
+      <a class="btn btn-ghost" href="/hub/">Explore Polyglav Hub</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div class="foot-left">
+        <a class="brand" href="/" aria-label="Polyglav home">
+          <span class="mark"><img src="/assets/logo.svg" alt="" width="30" height="30"></span>
+          <span class="wordmark">polyglav</span>
+        </a>
+        <p>One agent, many heads. An agent core you own and a self-hosted workspace around it. Built to run unattended.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/polyglav/">Polyglav</a>
+        <a href="/hub/">Polyglav Hub</a>
+        <a href="https://polyglav.com/hub/demo/" target="_blank" rel="noopener">Hub demo</a>
+        <a href="/docs/">Docs</a>
+        <a href="https://github.com/polyglav" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://pypi.org/project/polyglav/" target="_blank" rel="noopener">PyPI</a>
+        <a href="https://github.com/polyglav/polyglav/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+      </nav>
+    </div>
+    <div class="foot-note">
+      <span>Polyglav 2026. Built with the Python standard library and Flask.</span>
+      <span>No tracking. No external requests.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
