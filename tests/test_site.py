@@ -212,6 +212,16 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn("xmlhttprequest", js.lower())
         self.assertNotIn("fetch(", js)
 
+    def test_nginx_config_covers_redirects_404_and_demo(self) -> None:
+        conf = (ROOT / "deploy" / "nginx.conf").read_text(encoding="utf-8")
+        self.assertIn("location = /demo", conf)
+        self.assertIn("/hub/demo/", conf)
+        self.assertIn("error_page 404 /404.html;", conf)
+        self.assertIn("try_files $uri $uri/ =404", conf)
+        self.assertIn("server_name polyglav.com;", conf)
+        self.assertIn("server_name www.polyglav.com;", conf)
+        self.assertIn("return 301 https://polyglav.com$request_uri;", conf)
+
 
 if __name__ == "__main__":
     unittest.main()
