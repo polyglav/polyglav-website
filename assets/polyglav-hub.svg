@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Polyglav Hub with the Polyglav app open</title>
+  <desc id="desc">Polyglav Hub application screenshot showing the selected Polyglav app. The chat contains the user prompt Hi, Poly! and a reply asking what to do.</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.18"/>
+    </filter>
+    <clipPath id="frame">
+      <rect x="16" y="16" width="768" height="568" rx="10"/>
+    </clipPath>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-ellipsis" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2-5.2A8.5 8.5 0 1 1 21 11.5Z"/></symbol>
+    <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></symbol>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #1b1b1a; }
+      .mono { font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace; }
+      .muted { fill: #666662; }
+      .faint { fill: #8b8b86; }
+      .brand { font-size: 13px; font-weight: 800; letter-spacing: -0.02em; }
+      .app-name { font-size: 11px; font-weight: 600; }
+      .label { font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; fill: #8b8b86; }
+      .body { font-size: 12px; }
+      .small { font-size: 9.5px; }
+      .icon { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <rect x="16" y="16" width="768" height="568" rx="10" fill="#f6f6f4" filter="url(#shadow)"/>
+  <g clip-path="url(#frame)">
+    <rect x="16" y="16" width="768" height="568" fill="#f6f6f4"/>
+
+    <!-- Sidebar -->
+    <rect x="16" y="16" width="184" height="568" fill="#ffffff"/>
+    <line x1="200" y1="16" x2="200" y2="584" stroke="#deded9"/>
+
+    <!-- Brand -->
+    <g transform="translate(28 28) scale(0.03515625)" fill="#1b1b1a">
+      <g transform="matrix(1.05,0,0,1.05,-13.11,-8.84)">
+        <path d="m 138.65,84.28 0,239.59 193.54,111.74 -76.16,44.08 L 62.4,367.82 62.36,128.47 138.65,84.28"/>
+        <path d="m 242.25,24.47 0.21,239.35 89.8,52.01 -76.15,43.97 -89.94,-51.81 0,-239.59 76.09,-43.93"/>
+        <path d="m 269.75,24.47 76.23,44.01 0.02,223.53 -76.05,-44.07 z"/>
+        <path d="m 373.49,84.36 76.02,43.89 0.13,239.54 -89.91,51.92 -76.12,-44.03 89.9,-51.91 z"/>
+      </g>
+    </g>
+    <text class="brand" x="52" y="41">Polyglav Hub</text>
+    <g color="#666662">
+      <use href="#i-home" class="icon" x="148" y="30" width="14" height="14"/>
+      <use href="#i-grid" class="icon" x="172" y="30" width="14" height="14"/>
+    </g>
+
+    <!-- App switcher -->
+    <rect x="28" y="64" width="160" height="30" rx="5" fill="#ffffff" stroke="#deded9"/>
+    <rect x="38" y="70" width="18" height="18" rx="3" fill="#efefec"/>
+    <g color="#1b1b1a">
+      <use href="#i-message" class="icon" x="41" y="73" width="12" height="12"/>
+    </g>
+    <text class="app-name" x="64" y="83">Polyglav</text>
+    <g color="#666662">
+      <use href="#i-chevron-down" class="icon" x="166" y="73" width="12" height="12"/>
+    </g>
+
+    <!-- App sidebar section -->
+    <line x1="28" y1="112" x2="188" y2="112" stroke="#deded9"/>
+    <text class="label" x="28" y="134">Polyglav</text>
+    <g color="#666662">
+      <use href="#i-plus" class="icon" x="153" y="124" width="11" height="11"/>
+      <use href="#i-ellipsis" class="icon" x="176" y="124" width="11" height="11"/>
+    </g>
+
+    <!-- Session search -->
+    <rect x="28" y="148" width="160" height="28" rx="5" fill="#ffffff" stroke="#c6c6c0"/>
+    <text class="muted" font-size="11" x="38" y="166">Search chats</text>
+
+    <!-- Active session -->
+    <rect x="28" y="182" width="160" height="26" rx="4" fill="#efefec"/>
+    <text font-size="11" x="36" y="199">Polyglav demo</text>
+    <g color="#666662">
+      <use href="#i-ellipsis" class="icon" x="170" y="190" width="11" height="11"/>
+    </g>
+
+    <!-- User footer -->
+    <line x1="28" y1="524" x2="188" y2="524" stroke="#deded9"/>
+    <circle cx="40" cy="552" r="12" fill="#e7e7e3"/>
+    <text font-size="10" font-weight="700" text-anchor="middle" x="40" y="556">E</text>
+    <text font-size="10.5" font-weight="600" x="60" y="549">Evgenij Myasnikov</text>
+    <text class="muted" font-size="9.5" x="60" y="562">evgenij@example.com</text>
+    <g color="#666662">
+      <use href="#i-chevron-up" class="icon" x="170" y="546" width="11" height="11"/>
+    </g>
+
+    <!-- Topbar -->
+    <line x1="200" y1="56" x2="784" y2="56" stroke="#deded9"/>
+    <text class="muted" font-size="11" x="216" y="41">Polyglav</text>
+    <text class="faint" font-size="11" x="264" y="41">/</text>
+    <text class="muted" font-size="11" x="274" y="41">Polyglav demo</text>
+    <g color="#666662">
+      <use href="#i-sun" class="icon" x="700" y="29" width="14" height="14"/>
+      <use href="#i-search" class="icon" x="725" y="29" width="14" height="14"/>
+      <use href="#i-bell" class="icon" x="750" y="29" width="14" height="14"/>
+    </g>
+
+    <!-- Chat header -->
+    <text font-size="16" font-weight="700" letter-spacing="-0.02em" x="216" y="84">Polyglav demo</text>
+    <rect x="348" y="68" width="68" height="18" rx="4" fill="#ffffff" stroke="#deded9"/>
+    <text class="mono muted" font-size="8.5" x="354" y="80">#8f2c1a4b</text>
+    <g color="#666662">
+      <use href="#i-ellipsis" class="icon" x="752" y="70" width="14" height="14"/>
+    </g>
+    <line x1="216" y1="96" x2="768" y2="96" stroke="#deded9"/>
+
+    <!-- Conversation -->
+    <rect x="698" y="108" width="70" height="30" rx="5" fill="#efefec"/>
+    <text class="body" x="707" y="127">Hi, Poly!</text>
+
+    <text class="body" x="216" y="164">Hi! I'm Polyglav, running inside this Hub workspace. What would you like me to do?</text>
+    <text font-size="10" font-weight="600" x="216" y="189">Copy</text>
+
+    <!-- Composer -->
+    <rect x="216" y="514" width="552" height="58" rx="5" fill="#ffffff" stroke="#c6c6c0"/>
+    <text class="faint" font-size="12" x="228" y="536">Ask Polyglav about this app...</text>
+    <g color="#8b8b86">
+      <use href="#i-paperclip" class="icon" x="720" y="542" width="14" height="14"/>
+      <use href="#i-arrow-up" class="icon" x="746" y="542" width="14" height="14"/>
+    </g>
+  </g>
+  <rect x="16.5" y="16.5" width="767" height="567" rx="9.5" fill="none" stroke="#deded9"/>
+</svg>
