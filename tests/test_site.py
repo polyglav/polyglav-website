@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -62,13 +63,13 @@ class SiteTests(unittest.TestCase):
             self.assertTrue((ROOT / "assets" / "og" / name).is_file(), name)
         for name in ("hub-home", "hub-pages", "hub-databases", "hub-polyglav"):
             self.assertTrue((ROOT / "assets" / "shots" / f"{name}.webp").is_file(), name)
-        for name in ("sync-demo.sh", "capture-demo-shots.sh"):
+        for name in ("sync-demo.sh", "sync-installers.sh", "capture-demo-shots.sh"):
             script = ROOT / "scripts" / name
             self.assertTrue(script.is_file(), name)
             self.assertTrue(script.stat().st_mode & 0o111, name)
-        for path in ("CHANGELOG.md", "README.md", "robots.txt", "sitemap.xml", "deploy/nginx.conf"):
+        for path in ("CHANGELOG.md", "README.md", "robots.txt", "sitemap.xml", "deploy/nginx.conf", "cli/install.sh", "hub/install.sh"):
             self.assertTrue((ROOT / path).is_file(), path)
-        for removed in ("polyglav", "docs", "hub"):
+        for removed in ("polyglav", "docs", "hub/index.html"):
             self.assertFalse((ROOT / removed).exists(), removed)
         for removed in ("home.png", "docs.png", "polyglav.png"):
             self.assertFalse((ROOT / "assets" / "og" / removed).exists(), removed)
@@ -274,6 +275,36 @@ class SiteTests(unittest.TestCase):
         self.assertIn("Sitemap: https://polyglav.com/sitemap.xml", robots)
         self.assertIn("User-agent: *", robots)
 
+    def test_installers_are_valid_and_synced(self) -> None:
+        cli_installer = ROOT / "cli" / "install.sh"
+        hub_installer = ROOT / "hub" / "install.sh"
+        self.assertTrue(cli_installer.stat().st_mode & 0o111)
+        self.assertTrue(hub_installer.stat().st_mode & 0o111)
+        for script in (cli_installer, hub_installer):
+            subprocess.run(["sh", "-n", str(script)], check=True)
+        cli_text = cli_installer.read_text(encoding="utf-8")
+        self.assertIn("pipx install --force polyglav", cli_text)
+        self.assertIn("Installing polyglav", cli_text)
+        hub_text = hub_installer.read_text(encoding="utf-8")
+        for marker in (
+            "Python 3.11 or newer is required.",
+            'polyglav-hub[server,agent]',
+            "polyglav-hub db upgrade",
+            "polyglav-hub packages sync",
+            "polyglav-hub serve --host 127.0.0.1 --port 8080",
+            "https://polyglav.github.io/polyglav-hub/",
+        ):
+            self.assertIn(marker, hub_text, marker)
+        source = ROOT.parent / "replio" / "install.sh"
+        if source.is_file():
+            self.assertEqual(cli_installer.read_bytes(), source.read_bytes())
+        sync = (ROOT / "scripts" / "sync-installers.sh").read_text(encoding="utf-8")
+        self.assertIn("../replio/install.sh", sync)
+        self.assertIn("cli/install.sh", sync)
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("https://polyglav.com/cli/install.sh", readme)
+        self.assertIn("https://polyglav.com/hub/install.sh", readme)
+
     def test_changelog_documents_v010_and_v020(self) -> None:
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertIn("## v0.1.0 - 2026-12-27", changelog)
@@ -313,6 +344,9 @@ class SiteTests(unittest.TestCase):
             "return 301 https://polyglav.github.io/polyglav-hub/;",
             "error_page 404 /404.html;",
             "try_files $uri $uri/ =404;",
+            "location ~ ^/(cli|hub)/install\\.sh$ {",
+            "types { text/plain sh; }",
+            "try_files $uri =404;",
         ):
             self.assertIn(marker, conf, marker)
         self.assertNotIn("max-age=604800", conf)

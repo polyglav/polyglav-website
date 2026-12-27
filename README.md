@@ -9,7 +9,10 @@ Source for https://polyglav.com, the site for Polyglav Hub and the Polyglav CLI.
 - `demo/index.html` - interactive demo copied verbatim from the Hub repository
 - `404.html` - custom not found page
 - `assets/` - shared CSS, JS, logos, screenshots, and social preview images
+- `cli/install.sh` - CLI installer served at https://polyglav.com/cli/install.sh
+- `hub/install.sh` - Hub installer served at https://polyglav.com/hub/install.sh
 - `scripts/sync-demo.sh` - copy `../hub/demo/index.html` into `demo/`
+- `scripts/sync-installers.sh` - copy `../replio/install.sh` into `cli/`
 - `scripts/capture-demo-shots.sh` - recapture the demo screenshots with headless Chrome and cwebp
 - `deploy/nginx.conf` - nginx server blocks for polyglav.com
 - `tests/test_site.py` - standard library checks for pages, links, demo, and metadata
@@ -32,6 +35,23 @@ python3 -m unittest discover -s tests -v
 ```
 
 The suite checks required pages and assets, internal links, metadata, image dimensions, external link attributes, the self-contained demo, the sync of `demo/index.html` with the sibling Hub repository when it is present, and the nginx redirects.
+
+## Installers
+
+Both product installers are served as plain text from the site so they can be referenced from outside:
+
+```bash
+curl -fsSL https://polyglav.com/cli/install.sh | sh
+curl -fsSL https://polyglav.com/hub/install.sh | sh
+```
+
+The CLI script mirrors `../replio/install.sh`; sync it after changes with:
+
+```bash
+./scripts/sync-installers.sh
+```
+
+The Hub script installs `polyglav-hub[server,agent]` with uv, pipx, or pip, then prints the migration, package sync, and serve commands.
 
 ## Demo
 

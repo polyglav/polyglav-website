@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.3.0
+
+- Added hosted install scripts at /cli/install.sh and /hub/install.sh
+
 ## v0.2.0 - 2026-12-27
 
 - Moved Polyglav Hub to the site root and linked the Demo as the first call to action
