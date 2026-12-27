@@ -92,7 +92,7 @@ sudo git pull --ff-only
 Verify the live site:
 
 ```bash
-for path in / /cli/ /demo/ /robots.txt /sitemap.xml /missing-page; do
+for path in / /cli/ /demo/ /cli/install.sh /hub/install.sh /robots.txt /sitemap.xml /missing-page; do
   printf "%-16s %s\n" "$path" "$(curl -s -o /dev/null -w '%{http_code}' "https://polyglav.com$path")"
 done
 for path in /hub/ /polyglav/ /hub/demo/ /demo /docs/; do

@@ -45,6 +45,10 @@
       }
     },
     hub: {
+      curl: {
+        cmd: 'curl -fsSL https://polyglav.com/hub/install.sh | sh',
+        note: 'Uses uv or pipx when available, otherwise pip. Installs polyglav-hub[server,agent] and prints the commands to migrate, sync the catalog, and serve on 127.0.0.1:8080.'
+      },
       docker: {
         cmd: [
           'git clone https://github.com/polyglav/polyglav-hub',

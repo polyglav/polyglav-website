@@ -23,7 +23,6 @@ BANNED_COPY = (
     "jinja",
     "sqlite",
     "es modules",
-    "agent core",
     "product tour",
     "hub demo",
     "gunicorn",
@@ -57,7 +56,7 @@ class SiteTests(unittest.TestCase):
     def test_required_pages_and_assets_exist(self) -> None:
         for path in ALL_HTML:
             self.assertTrue((ROOT / path).is_file(), path)
-        for name in ("site.css", "site.js", "logo.svg", "polyglav-hub.svg"):
+        for name in ("site.css", "site.js", "logo.svg", "polyglav-hub.svg", "polyglav.svg"):
             self.assertTrue((ROOT / "assets" / name).is_file(), name)
         for name in ("hub.png", "cli.png"):
             self.assertTrue((ROOT / "assets" / "og" / name).is_file(), name)
@@ -164,6 +163,8 @@ class SiteTests(unittest.TestCase):
             rf'<a href="{re.escape(HUB_DOCS)}"[^>]*>Docs <svg[^>]*><use href="#icon-box-arrow-up-right">',
         )
         self.assertIn('<a href="/" aria-current="page">Hub</a>', root_header)
+        self.assertIn(DEMO_URL, root_header)
+        self.assertIn(">Demo <svg", root_header)
         self.assertIn('<a href="/cli/">CLI</a>', root_header)
 
         cli_header = header_html("cli/index.html")
@@ -177,6 +178,8 @@ class SiteTests(unittest.TestCase):
         )
         self.assertIn('<a href="/">Hub</a>', cli_header)
         self.assertIn('<a href="/cli/" aria-current="page">CLI</a>', cli_header)
+        self.assertNotIn(DEMO_URL, cli_header)
+        self.assertNotIn("Demo", cli_header)
 
         error_header = header_html("404.html")
         self.assertIn(f'href="{HUB_DOCS}"', error_header)
@@ -212,41 +215,68 @@ class SiteTests(unittest.TestCase):
         for marker in (
             "One hub,<br>many apps.",
             "Your apps do the work now.<br>Polyglav Hub gathers it all in one place.",
-            "The UI for the dependency-free CLI",
-            "Polyglav Hub is the self-hosted UI for the dependency-free Polyglav CLI",
-            "A dependency-free engine.<br>A hub in front of it.",
-            "ONE AGENT, MANY HEADS",
-            "ZERO DEPENDENCIES",
-            RAW_INSTALL,
+            "Lightweight apps hub",
+            "Bring your apps<br>under one roof.",
+            "polyglav-hub.svg",
+            "polyglav.svg",
+            "https://polyglav.com/hub/install.sh",
             "hub-pages.webp",
             "hub-home.webp",
             "data-install=\"hub\"",
-            "data-copy=\"#engine-cli\"",
+            "data-key=\"curl\"",
+            "After the first start",
+            "View on GitHub",
+            "Read the docs",
         ):
             self.assertIn(marker, root, marker)
-        self.assertIn(f'href="{RAW_INSTALL}"', root)
-        self.assertNotIn('id="tour"', root)
-        self.assertNotIn("tour-btn", root)
+        for absent in (
+            "The UI for the dependency-free CLI",
+            "Dependency-free engine",
+            "dependency-free",
+            "class=\"hero-copy\"",
+            "class=\"demo-note\"",
+            "id=\"engine\"",
+            "id=\"tour\"",
+            "tour-btn",
+            "data-copy=\"#engine-cli\"",
+        ):
+            self.assertNotIn(absent, root, absent)
 
         cli = html_text("cli/index.html")
         for marker in (
             "One agent,<br>many heads.",
-            "Dependency-free CLI",
+            "Lightweight agent core",
             "Polyglav CLI is the engine you own and leave running.",
             "Zero dependencies",
             RAW_INSTALL,
+            "One agent, many heads.<br>Dependency-free engine you own.",
             "Explore Polyglav Hub",
+            "View on GitHub",
+            "Read the docs",
             "data-player=\"polyglav\"",
             "data-scene=\"team\"",
             "data-scene=\"fleet\"",
-            "Polyglav Hub is the self-hosted UI for the CLI",
         ):
             self.assertIn(marker, cli, marker)
-        self.assertIn(f'href="{RAW_INSTALL}"', cli)
+        for absent in (
+            "Dependency-free CLI",
+            "Full install guide",
+            f'href="{RAW_INSTALL}"',
+            "class=\"hero-copy\"",
+            "install.sh <svg",
+        ):
+            self.assertNotIn(absent, cli, absent)
+        cta = cli[cli.index('<section class="cta">'):cli.index('</section>', cli.index('<section class="cta">'))]
+        self.assertIn("View on GitHub", cta)
+        self.assertIn("Read the docs", cta)
+        self.assertNotIn("Explore Polyglav Hub", cta)
+        self.assertNotIn(">GitHub</a>", cta)
+        self.assertNotIn(">Docs <", cta)
 
         js = html_text("assets/site.js")
         for marker in ("db upgrade", "packages sync", "polyglav-hub serve", "POLYGLAV_HUB_SECRET_KEY"):
             self.assertIn(marker, root + "\n" + js, marker)
+        self.assertIn("curl -fsSL https://polyglav.com/hub/install.sh | sh", js)
 
     def test_public_copy_avoids_removed_terms(self) -> None:
         for path in ALL_HTML:
@@ -305,10 +335,12 @@ class SiteTests(unittest.TestCase):
         self.assertIn("https://polyglav.com/cli/install.sh", readme)
         self.assertIn("https://polyglav.com/hub/install.sh", readme)
 
-    def test_changelog_documents_v010_and_v020(self) -> None:
+    def test_changelog_documents_releases(self) -> None:
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertIn("## v0.1.0 - 2026-12-27", changelog)
         self.assertIn("## v0.2.0 - 2026-12-27", changelog)
+        self.assertIn("## v0.3.0 - 2026-12-27", changelog)
+        self.assertLess(changelog.index("## v0.3.0 - 2026-12-27"), changelog.index("## v0.2.0 - 2026-12-27"))
         self.assertLess(changelog.index("## v0.2.0 - 2026-12-27"), changelog.index("## v0.1.0 - 2026-12-27"))
 
     def test_css_and_js_have_accessible_motion_and_copy_support(self) -> None:

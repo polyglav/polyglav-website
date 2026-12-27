@@ -196,7 +196,6 @@ code,pre{font-family:var(--mono)}
   font-size:12.5px;color:var(--muted);
 }
 .text-link:hover{color:var(--ink);border-color:var(--ink)}
-.install-link{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 
 /* section shell */
 .sec{padding:80px 0;border-bottom:1px solid var(--line)}
@@ -349,32 +348,19 @@ code,pre{font-family:var(--mono)}
 .apps-note a{display:inline-flex;align-items:center;gap:4px}
 .apps-note a:hover,.note-card a:hover{text-decoration-color:var(--ink)}
 
-/* hub engine section */
-.engine-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:start;margin-bottom:36px}
-.engine-copy p{font-size:15px;line-height:1.65;color:var(--muted);max-width:58ch}
-.engine-copy p + p{margin-top:12px}
-.engine-copy strong{color:var(--ink);font-weight:500}
-.engine-install .quick-foot a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:2px}
-.engine-install .quick-foot a:hover{text-decoration-color:var(--ink)}
-
-/* quickstart */
-.quickstart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.quick-card{border:1px solid var(--line-2);background:var(--paper);display:flex;flex-direction:column;min-width:0}
-.quick-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
-.quick-head h3{font-size:16px;font-weight:600;letter-spacing:-.015em}
-.quick-tag{font:400 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
-.code-row{display:flex;align-items:stretch;border-bottom:1px solid var(--line);background:var(--wash);min-width:0}
-.code-row code{flex:1;min-width:0;padding:13px 16px;font-size:12.5px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
-.quick-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:auto;padding:12px 16px;font-size:12.5px;color:var(--muted)}
-
 /* cross links */
 .crosslink{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .crosslink-title{margin-top:12px;font-size:clamp(1.35rem,2.4vw,1.85rem);line-height:1.12;letter-spacing:-.03em;font-weight:600}
 .crosslink p{margin-top:8px;max-width:56ch;font-size:14px;color:var(--muted)}
 .crosslink .hero-actions{margin-top:0}
+.crosslink-cli{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:32px;align-items:center}
+.crosslink-cli .hero-actions{margin-top:20px}
+.cli-shot{margin:0;border:1px solid var(--line);border-radius:10px;background:var(--wash);padding:8px;overflow:hidden}
+.cli-shot img{display:block;width:100%;height:auto;border-radius:6px}
 
 /* hub page */
-.hero-shot{margin-top:44px;max-width:960px}
+.hero-shot{margin-top:44px;max-width:900px;border:1px solid var(--line);border-radius:10px;background:var(--paper);box-shadow:0 30px 60px -32px rgba(0,0,0,.35),0 8px 20px -14px rgba(0,0,0,.2);overflow:hidden}
+.hero-shot img{display:block;width:100%;height:auto}
 .hub-apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .hub-app{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);background:var(--paper)}
 .app-shot{margin:0;border-bottom:1px solid var(--line);background:var(--wash);overflow:hidden}
@@ -397,8 +383,8 @@ code,pre{font-family:var(--mono)}
 .note-card h3{font-size:15px;font-weight:600;letter-spacing:-.015em}
 .note-card p,.note-card li{font-size:13.5px;line-height:1.6;color:var(--muted)}
 .note-card ul{display:grid;gap:6px}
-.note-card li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:6px}
-.note-card li::before{content:"-";color:var(--faint);font-family:var(--mono)}
+.note-card li{position:relative;padding-left:14px}
+.note-card li::before{content:"-";position:absolute;left:0;top:0;color:var(--faint);font-family:var(--mono)}
 
 /* cta */
 .cta{background:var(--ink);color:var(--paper);padding:76px 0}
@@ -432,8 +418,8 @@ code,pre{font-family:var(--mono)}
   .scene-desc{margin-top:16px}
   .how,.how.five{grid-template-columns:repeat(2,1fr)}
   .features,.features.cols-3{grid-template-columns:repeat(2,1fr)}
-  .engine-grid{grid-template-columns:1fr;gap:28px}
   .post-install{grid-template-columns:1fr}
+  .crosslink-cli{grid-template-columns:1fr;gap:24px}
 }
 @media (max-width:900px){
   .nav{display:none}

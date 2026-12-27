@@ -1,8 +1,17 @@
 # Changelog
 
-## v0.3.0
+## v0.3.0 - 2026-12-27
 
 - Added hosted install scripts at /cli/install.sh and /hub/install.sh
+- Added a Hub curl install tab and documented both public installer URLs
+- Restored the CLI page to its original lightweight layout and labels
+- Removed the Demo from the CLI header
+- Changed the Hub eyebrow to Lightweight apps hub and removed hero descriptions
+- Removed dependency-free engine copy and the engine section from the Hub page
+- Added the Hub SVG preview and the Polyglav CLI SVG preview
+- Fixed the After the first start list layout
+- Changed the Hub slogan, CTA heading, button labels, and footer
+- Updated tests and deployment configuration
 
 ## v0.2.0 - 2026-12-27
 
