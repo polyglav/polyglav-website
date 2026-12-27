@@ -5,7 +5,7 @@ ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
 OUT="$ROOT/assets/shots"
 TMP="${TMPDIR:-/tmp}/polyglav-hub-shots"
-DEMO="file://$ROOT/hub/demo/index.html"
+DEMO="file://$ROOT/demo/index.html"
 
 mkdir -p "$OUT" "$TMP"
 

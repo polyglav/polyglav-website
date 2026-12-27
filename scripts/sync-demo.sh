@@ -3,7 +3,7 @@ set -eu
 
 ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 SRC="${1:-$ROOT/../hub/demo/index.html}"
-DEST="$ROOT/hub/demo/index.html"
+DEST="$ROOT/demo/index.html"
 
 if [ ! -f "$SRC" ]; then
   echo "Missing Hub demo source: $SRC" >&2

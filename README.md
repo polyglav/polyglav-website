@@ -1,20 +1,19 @@
 # polyglav-website
 
-Source for https://polyglav.com, the central website for Polyglav and Polyglav Hub.
+Source for https://polyglav.com, the site for Polyglav Hub and the Polyglav CLI.
 
 ## Structure
 
-- `index.html` - home page for both projects
-- `polyglav/index.html` - Polyglav product page
-- `hub/index.html` - Polyglav Hub product page
-- `hub/demo/index.html` - interactive Hub demo copied verbatim from the Hub repository
-- `docs/index.html` - docs landing page
+- `index.html` - Polyglav Hub page at the site root
+- `cli/index.html` - Polyglav CLI page
+- `demo/index.html` - interactive demo copied verbatim from the Hub repository
 - `404.html` - custom not found page
-- `assets/` - shared CSS, JS, logos, Hub screenshots, and social preview images
-- `scripts/sync-demo.sh` - copy `../hub/demo/index.html` into `hub/demo/`
-- `scripts/capture-demo-shots.sh` - recapture the Hub screenshots with headless Chrome and cwebp
+- `assets/` - shared CSS, JS, logos, screenshots, and social preview images
+- `scripts/sync-demo.sh` - copy `../hub/demo/index.html` into `demo/`
+- `scripts/capture-demo-shots.sh` - recapture the demo screenshots with headless Chrome and cwebp
 - `deploy/nginx.conf` - nginx server blocks for polyglav.com
 - `tests/test_site.py` - standard library checks for pages, links, demo, and metadata
+- `CHANGELOG.md` - version history
 
 ## Preview locally
 
@@ -32,9 +31,9 @@ Then open http://127.0.0.1:8000/. There is no build step and no runtime dependen
 python3 -m unittest discover -s tests -v
 ```
 
-The suite checks required pages and assets, internal links, metadata, image dimensions, external link attributes, the self-contained demo, and the sync of `hub/demo/index.html` with the sibling Hub repository when it is present.
+The suite checks required pages and assets, internal links, metadata, image dimensions, external link attributes, the self-contained demo, the sync of `demo/index.html` with the sibling Hub repository when it is present, and the nginx redirects.
 
-## Hub demo
+## Demo
 
 The demo is maintained in the Hub repository at `demo/index.html`. After it changes, sync it from the sibling checkout:
 
@@ -42,7 +41,7 @@ The demo is maintained in the Hub repository at `demo/index.html`. After it chan
 ./scripts/sync-demo.sh
 ```
 
-The site links the demo at `https://polyglav.com/hub/demo/` in a new tab. `/demo` redirects there through nginx. The file is self-contained: no build step, no network requests, and no server needed.
+The site links the demo at `https://polyglav.com/demo/` in a new tab. The file is self-contained: no build step, no network requests, and no server needed.
 
 ## Deploy
 
@@ -54,7 +53,7 @@ sudo cp /var/www/polyglav-website/deploy/nginx.conf /etc/nginx/sites-available/p
 sudo ln -sfn /etc/nginx/sites-available/polyglav /etc/nginx/sites-enabled/polyglav
 ```
 
-The nginx config redirects HTTP to HTTPS and `www.polyglav.com` to `polyglav.com`, serves `404.html` for missing pages, redirects `/demo` to `/hub/demo/`, and caches `/assets/`. Make sure the existing certificate covers both names:
+The nginx config redirects HTTP to HTTPS and `www.polyglav.com` to `polyglav.com`, serves `404.html` for missing pages, redirects old paths (`/hub/`, `/polyglav/`, `/hub/demo/`, `/docs/`) to their current locations, and caches `/assets/` briefly. Make sure the existing certificate covers both names:
 
 ```bash
 sudo certbot certonly --webroot -w /var/www/polyglav-website \
@@ -73,12 +72,12 @@ sudo git pull --ff-only
 Verify the live site:
 
 ```bash
-for path in / /polyglav/ /hub/ /hub/demo/ /docs/ /robots.txt /sitemap.xml /missing-page; do
+for path in / /cli/ /demo/ /robots.txt /sitemap.xml /missing-page; do
   printf "%-16s %s\n" "$path" "$(curl -s -o /dev/null -w '%{http_code}' "https://polyglav.com$path")"
 done
-curl -sI http://polyglav.com/ | grep -i '^location:'
-curl -sI https://www.polyglav.com/ | grep -i '^location:'
-curl -sI https://polyglav.com/demo | grep -i '^location:'
+for path in /hub/ /polyglav/ /hub/demo/ /demo /docs/; do
+  printf "%-16s %s\n" "$path" "$(curl -sI "https://polyglav.com$path" | awk -F': ' 'tolower($1)=="location" {print $2}' | tr -d '\r')"
+done
 ```
 
-Expected: `200` for pages and metadata, `404` for `/missing-page`, and `301` redirects to `https://polyglav.com/...` and `/hub/demo/`.
+Expected: `200` for pages and metadata, `404` for `/missing-page`, and `301` redirects to `/`, `/cli/`, `/demo/`, or the Hub docs site.

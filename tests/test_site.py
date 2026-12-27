@@ -5,15 +5,30 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEMO_URL = "https://polyglav.com/hub/demo/"
+DEMO_URL = "https://polyglav.com/demo/"
+HUB_DOCS = "https://polyglav.github.io/polyglav-hub/"
+HUB_GITHUB = "https://github.com/polyglav/polyglav-hub"
+CLI_DOCS = "https://polyglav.github.io/polyglav/"
+CLI_GITHUB = "https://github.com/polyglav/polyglav"
+RAW_INSTALL = "https://raw.githubusercontent.com/polyglav/polyglav/refs/heads/main/install.sh"
 PAGES = {
-    "index.html": "https://polyglav.com/",
-    "polyglav/index.html": "https://polyglav.com/polyglav/",
-    "hub/index.html": "https://polyglav.com/hub/",
-    "docs/index.html": "https://polyglav.com/docs/",
+    "index.html": ("https://polyglav.com/", "hub.png"),
+    "cli/index.html": ("https://polyglav.com/cli/", "cli.png"),
 }
 ALL_HTML = [*PAGES, "404.html"]
+BANNED_COPY = (
+    "both projects",
+    "flask",
+    "jinja",
+    "sqlite",
+    "es modules",
+    "agent core",
+    "product tour",
+    "hub demo",
+    "gunicorn",
+)
 ANCHOR_RE = re.compile(r"<a\b[^>]*>", re.I)
+ANCHOR_FULL_RE = re.compile(r"<a\b[^>]*>.*?</a>", re.I | re.S)
 ATTR_RE = re.compile(r'(\w[\w-]*)="([^"]*)"')
 IMG_RE = re.compile(r"<img\b[^>]*>", re.I)
 LINK_RE = re.compile(r"<link\b[^>]*>", re.I)
@@ -28,23 +43,38 @@ def html_text(path: str) -> str:
     return (ROOT / path).read_text(encoding="utf-8")
 
 
+def header_html(path: str) -> str:
+    html = html_text(path)
+    return html[html.index("<header") : html.index("</header>")]
+
+
+def strip_tags(fragment: str) -> str:
+    return re.sub(r"<[^>]+>", "", fragment).strip()
+
+
 class SiteTests(unittest.TestCase):
     def test_required_pages_and_assets_exist(self) -> None:
         for path in ALL_HTML:
             self.assertTrue((ROOT / path).is_file(), path)
         for name in ("site.css", "site.js", "logo.svg", "polyglav-hub.svg"):
             self.assertTrue((ROOT / "assets" / name).is_file(), name)
-        for name in ("home", "polyglav", "hub", "docs"):
-            self.assertTrue((ROOT / "assets" / "og" / f"{name}.png").is_file(), name)
+        for name in ("hub.png", "cli.png"):
+            self.assertTrue((ROOT / "assets" / "og" / name).is_file(), name)
         for name in ("hub-home", "hub-pages", "hub-databases", "hub-polyglav"):
             self.assertTrue((ROOT / "assets" / "shots" / f"{name}.webp").is_file(), name)
         for name in ("sync-demo.sh", "capture-demo-shots.sh"):
             script = ROOT / "scripts" / name
             self.assertTrue(script.is_file(), name)
             self.assertTrue(script.stat().st_mode & 0o111, name)
+        for path in ("CHANGELOG.md", "README.md", "robots.txt", "sitemap.xml", "deploy/nginx.conf"):
+            self.assertTrue((ROOT / path).is_file(), path)
+        for removed in ("polyglav", "docs", "hub"):
+            self.assertFalse((ROOT / removed).exists(), removed)
+        for removed in ("home.png", "docs.png", "polyglav.png"):
+            self.assertFalse((ROOT / "assets" / "og" / removed).exists(), removed)
 
     def test_demo_is_self_contained_and_matches_hub_source(self) -> None:
-        path = ROOT / "hub" / "demo" / "index.html"
+        path = ROOT / "demo" / "index.html"
         html = path.read_text(encoding="utf-8")
         self.assertIn("<title>Polyglav Hub demo</title>", html)
         self.assertIn("Polyglav Hub", html)
@@ -56,6 +86,7 @@ class SiteTests(unittest.TestCase):
         source = ROOT.parent / "hub" / "demo" / "index.html"
         if source.is_file():
             self.assertEqual(path.read_bytes(), source.read_bytes())
+        self.assertIn("demo/index.html", (ROOT / "scripts" / "sync-demo.sh").read_text(encoding="utf-8"))
 
     def test_pages_have_required_metadata_and_structure(self) -> None:
         for path in ALL_HTML:
@@ -72,19 +103,21 @@ class SiteTests(unittest.TestCase):
                 self.assertNotRegex(html, r"<link[^>]+href=[\"']https?://[^\"']+\.css")
                 self.assertNotIn("@import", html)
                 self.assertIn('href="/"', html)
-                self.assertIn('href="/polyglav/"', html)
-                self.assertIn('href="/hub/"', html)
-                self.assertIn('href="/docs/"', html)
+                self.assertIn('href="/cli/"', html)
+                self.assertIn('id="icon-box-arrow-up-right"', html)
 
-        for path, url in PAGES.items():
+        for path, (url, og) in PAGES.items():
             html = html_text(path)
             with self.subTest(path=path):
                 self.assertIn('name="description"', html)
                 self.assertIn(f'<link rel="canonical" href="{url}">', html)
                 self.assertIn(f'<meta property="og:url" content="{url}">', html)
-                self.assertRegex(html, r'<meta property="og:image" content="https://polyglav\.com/assets/og/[a-z]+\.png">')
+                self.assertIn(f'<meta property="og:image" content="https://polyglav.com/assets/og/{og}">', html)
                 self.assertIn('name="twitter:card" content="summary_large_image"', html)
                 self.assertIn(DEMO_URL, html)
+
+        self.assertIn("<title>Polyglav Hub - one hub, many apps</title>", html_text("index.html"))
+        self.assertIn("<title>Polyglav CLI - one agent, many heads</title>", html_text("cli/index.html"))
 
     def test_images_have_alt_and_dimensions(self) -> None:
         for path in ALL_HTML:
@@ -96,26 +129,57 @@ class SiteTests(unittest.TestCase):
                     self.assertIn("width", attrs_map)
                     self.assertIn("height", attrs_map)
 
-    def test_demo_links_are_external_and_open_in_new_tab(self) -> None:
+    def test_demo_links_use_short_label_new_tab_and_canonical_url(self) -> None:
         for path in ALL_HTML:
             html = html_text(path)
-            for tag in ANCHOR_RE.findall(html):
-                attrs_map = attrs(tag)
+            for full in ANCHOR_FULL_RE.findall(html):
+                opening = full[: full.index(">") + 1]
+                attrs_map = attrs(opening)
                 href = attrs_map.get("href", "")
                 with self.subTest(path=path, href=href):
                     if href == DEMO_URL:
+                        self.assertEqual(strip_tags(full), "Demo")
                         self.assertEqual(attrs_map.get("target"), "_blank")
                         self.assertIn("noopener", attrs_map.get("rel", ""))
                     if href.startswith(("http://", "https://")):
                         self.assertEqual(attrs_map.get("target"), "_blank")
                         self.assertIn("noopener", attrs_map.get("rel", ""))
             self.assertNotIn("hub.polyglav.com", html)
-            self.assertNotIn('href="../demo', html)
-            self.assertNotIn('href="demo/index.html"', html)
+            self.assertNotIn("/hub/demo/", html)
+            self.assertNotIn("Hub demo", html)
 
-        hub_html = html_text("hub/index.html")
-        demo_links = re.findall(rf'<a[^>]+href="{re.escape(DEMO_URL)}"[^>]*>', hub_html)
-        self.assertGreaterEqual(len(demo_links), 4)
+        root_html = html_text("index.html")
+        demo_links = re.findall(rf'<a[^>]+href="{re.escape(DEMO_URL)}"[^>]*>', root_html)
+        self.assertGreaterEqual(len(demo_links), 5)
+
+    def test_header_links_follow_the_selected_context(self) -> None:
+        root_header = header_html("index.html")
+        self.assertIn(f'href="{HUB_DOCS}"', root_header)
+        self.assertIn(f'href="{HUB_GITHUB}"', root_header)
+        self.assertNotIn(f'href="{CLI_DOCS}"', root_header)
+        self.assertNotIn(f'href="{CLI_GITHUB}"', root_header)
+        self.assertRegex(
+            root_header,
+            rf'<a href="{re.escape(HUB_DOCS)}"[^>]*>Docs <svg[^>]*><use href="#icon-box-arrow-up-right">',
+        )
+        self.assertIn('<a href="/" aria-current="page">Hub</a>', root_header)
+        self.assertIn('<a href="/cli/">CLI</a>', root_header)
+
+        cli_header = header_html("cli/index.html")
+        self.assertIn(f'href="{CLI_DOCS}"', cli_header)
+        self.assertIn(f'href="{CLI_GITHUB}"', cli_header)
+        self.assertNotIn(f'href="{HUB_DOCS}"', cli_header)
+        self.assertNotIn(f'href="{HUB_GITHUB}"', cli_header)
+        self.assertRegex(
+            cli_header,
+            rf'<a href="{re.escape(CLI_DOCS)}"[^>]*>Docs <svg[^>]*><use href="#icon-box-arrow-up-right">',
+        )
+        self.assertIn('<a href="/">Hub</a>', cli_header)
+        self.assertIn('<a href="/cli/" aria-current="page">CLI</a>', cli_header)
+
+        error_header = header_html("404.html")
+        self.assertIn(f'href="{HUB_DOCS}"', error_header)
+        self.assertIn(f'href="{HUB_GITHUB}"', error_header)
 
     def test_internal_links_and_assets_resolve(self) -> None:
         checked: set[str] = set()
@@ -143,62 +207,78 @@ class SiteTests(unittest.TestCase):
         self.assertTrue(checked)
 
     def test_required_copy_and_sections(self) -> None:
-        home = html_text("index.html")
+        root = html_text("index.html")
         for marker in (
-            "One agent,<br>many heads.",
-            "Polyglav Hub",
-            "Open the Hub demo",
+            "One hub,<br>many apps.",
+            "Your apps do the work now.<br>Polyglav Hub gathers it all in one place.",
+            "The UI for the dependency-free CLI",
+            "Polyglav Hub is the self-hosted UI for the dependency-free Polyglav CLI",
+            "A dependency-free engine.<br>A hub in front of it.",
+            "ONE AGENT, MANY HEADS",
+            "ZERO DEPENDENCIES",
+            RAW_INSTALL,
             "hub-pages.webp",
             "hub-home.webp",
-            "What they share".lower(),
-            "All install options",
+            "data-install=\"hub\"",
+            "data-copy=\"#engine-cli\"",
         ):
-            self.assertIn(marker.lower(), home.lower(), marker)
-        self.assertGreaterEqual(home.lower().count("polyglav hub"), 4)
+            self.assertIn(marker, root, marker)
+        self.assertIn(f'href="{RAW_INSTALL}"', root)
+        self.assertNotIn('id="tour"', root)
+        self.assertNotIn("tour-btn", root)
 
-        polyglav = html_text("polyglav/index.html")
+        cli = html_text("cli/index.html")
         for marker in (
             "One agent,<br>many heads.",
+            "Dependency-free CLI",
+            "Polyglav CLI is the engine you own and leave running.",
             "Zero dependencies",
-            "curl -fsSL https://raw.githubusercontent.com/polyglav/polyglav/refs/heads/main/install.sh",
+            RAW_INSTALL,
             "Explore Polyglav Hub",
             "data-player=\"polyglav\"",
+            "data-scene=\"team\"",
+            "data-scene=\"fleet\"",
+            "Polyglav Hub is the self-hosted UI for the CLI",
         ):
-            self.assertIn(marker, polyglav, marker)
+            self.assertIn(marker, cli, marker)
+        self.assertIn(f'href="{RAW_INSTALL}"', cli)
 
-        hub = html_text("hub/index.html")
         js = html_text("assets/site.js")
-        hub_with_js = hub + "\n" + js
-        for marker in (
-            "Your apps.<br>Your agent.<br>Your hub.",
-            "Open the live demo",
-            "Pages",
-            "Databases",
-            "Polyglav",
-            "CONTEXT ASSISTANT",
-            "db upgrade",
-            "packages sync",
-            "polyglav-hub serve",
-            "POLYGLAV_HUB_SECRET_KEY",
-            "polyglav.github.io/polyglav-hub/",
-            "data-install=\"hub\"",
-            "data-scene=\"assistant\"",
-        ):
-            self.assertIn(marker, hub_with_js, marker)
-        self.assertNotIn("module contracts", hub.split('id="apps"')[0])
+        for marker in ("db upgrade", "packages sync", "polyglav-hub serve", "POLYGLAV_HUB_SECRET_KEY"):
+            self.assertIn(marker, root + "\n" + js, marker)
 
-        docs = html_text("docs/index.html")
-        self.assertIn("https://polyglav.github.io/polyglav/", docs)
-        self.assertIn("https://polyglav.github.io/polyglav-hub/", docs)
+    def test_public_copy_avoids_removed_terms(self) -> None:
+        for path in ALL_HTML:
+            lower = html_text(path).lower()
+            for term in BANNED_COPY:
+                with self.subTest(path=path, term=term):
+                    self.assertNotIn(term, lower)
+        css = (ROOT / "assets" / "site.css").read_text(encoding="utf-8").lower()
+        js = (ROOT / "assets" / "site.js").read_text(encoding="utf-8").lower()
+        for term in ("tour", "flask", "jinja", "sqlite"):
+            self.assertNotIn(term, css)
+            self.assertNotIn(term, js)
+        changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8").lower()
+        self.assertNotIn("both projects", changelog)
+        readme = (ROOT / "README.md").read_text(encoding="utf-8").lower()
+        self.assertNotIn("both projects", readme)
+        self.assertIn("cli/index.html", readme)
+        self.assertIn("demo/index.html", readme)
 
     def test_sitemap_and_robots(self) -> None:
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-        for url in PAGES.values():
+        for url, _ in PAGES.values():
             self.assertIn(f"<loc>{url}</loc>", sitemap)
         self.assertEqual(sitemap.count("<loc>"), len(PAGES))
         robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
         self.assertIn("Sitemap: https://polyglav.com/sitemap.xml", robots)
         self.assertIn("User-agent: *", robots)
+
+    def test_changelog_documents_v010_and_v020(self) -> None:
+        changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+        self.assertIn("## v0.1.0 - 2026-12-27", changelog)
+        self.assertIn("## v0.2.0 - 2026-12-27", changelog)
+        self.assertLess(changelog.index("## v0.2.0 - 2026-12-27"), changelog.index("## v0.1.0 - 2026-12-27"))
 
     def test_css_and_js_have_accessible_motion_and_copy_support(self) -> None:
         css = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
@@ -208,19 +288,34 @@ class SiteTests(unittest.TestCase):
         self.assertIn("skip", css)
         self.assertIn("data-install", js)
         self.assertIn("scene-btn", js)
-        self.assertIn("tour-btn", js)
         self.assertNotIn("xmlhttprequest", js.lower())
         self.assertNotIn("fetch(", js)
 
     def test_nginx_config_covers_redirects_404_and_demo(self) -> None:
         conf = (ROOT / "deploy" / "nginx.conf").read_text(encoding="utf-8")
-        self.assertIn("location = /demo", conf)
-        self.assertIn("/hub/demo/", conf)
-        self.assertIn("error_page 404 /404.html;", conf)
-        self.assertIn("try_files $uri $uri/ =404", conf)
-        self.assertIn("server_name polyglav.com;", conf)
-        self.assertIn("server_name www.polyglav.com;", conf)
-        self.assertIn("return 301 https://polyglav.com$request_uri;", conf)
+        for marker in (
+            "root /var/www/polyglav-website;",
+            "server_name polyglav.com;",
+            "server_name www.polyglav.com;",
+            "return 301 https://polyglav.com$request_uri;",
+            "location = /hub {",
+            "location = /hub/ {",
+            "location = /polyglav {",
+            "location = /polyglav/ {",
+            "location = /hub/demo {",
+            "location = /hub/demo/ {",
+            "location = /demo {",
+            "location = /docs {",
+            "location = /docs/ {",
+            "return 301 https://polyglav.com/;",
+            "return 301 https://polyglav.com/cli/;",
+            "return 301 https://polyglav.com/demo/;",
+            "return 301 https://polyglav.github.io/polyglav-hub/;",
+            "error_page 404 /404.html;",
+            "try_files $uri $uri/ =404;",
+        ):
+            self.assertIn(marker, conf, marker)
+        self.assertNotIn("max-age=604800", conf)
 
 
 if __name__ == "__main__":

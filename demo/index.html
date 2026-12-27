@@ -262,9 +262,9 @@
     .slash-menu input { min-height: 32px; margin-bottom: 4px; }
     .slash-menu button { display: flex; align-items: center; gap: var(--space-2); width: 100%; border: 0; border-radius: var(--radius-sm); background: transparent; padding: 6px 8px; text-align: left; font-size: var(--text-sm); }
     .slash-menu button:hover { background: var(--surface-2); }
-    .block-comment-card { min-width: 280px; max-width: 340px; }
-    .block-comment-menu { display: grid; gap: 8px; padding: 10px; }
-    .block-comment-thread { display: grid; gap: 2px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .block-comment-card { min-width: 280px; max-width: 340px; padding: 0; gap: 0; }
+    .block-comment-menu { display: grid; gap: 0; padding: 0; }
+    .block-comment-thread { display: grid; gap: 2px; padding-bottom: 0; border-bottom: 0; }
     .kb-block-handle { cursor: grab; }
     .kb-block-handle:active { cursor: grabbing; }
     .kb-block.is-dragging { opacity: .45; }
@@ -605,6 +605,7 @@
         { key: "pages", slug: "pages", name: "Pages", version: "0.1.0", icon: "note", description: "Nested pages with shared blocks, comments, history, links, and backlinks", role: "Owner", members: 3, hidden: false, disabled: false, join_policy: "invite_only", package: "pages-app", declaration: "pages 0.1.0" },
         { key: "databases", slug: "databases", name: "Databases", version: "0.1.0", icon: "database", description: "Structured records with typed fields, relations, views, filters, comments, and history", role: "Owner", members: 3, hidden: false, disabled: false, join_policy: "invite_only", package: "databases-app", declaration: "databases 0.1.0" },
         { key: "polyglav", slug: "polyglav", name: "Polyglav", version: "0.1.0", icon: "message-circle", description: "Full-page chat with streaming output, thinking, tool calls, permissions, and session history", role: "Owner", members: 3, hidden: false, disabled: false, join_policy: "invite_only", package: "polyglav-app", declaration: "polyglav 0.1.0" },
+        { key: "projects", slug: "projects", name: "Projects", version: "0.1.0", icon: "folder", description: "Private projects with tasks, milestones, protocols, documents, and shared contacts", role: "Owner", members: 3, hidden: false, disabled: false, join_policy: "invite_only", package: "projects-app", declaration: "projects 0.1.0" },
       ],
       locked: [
         { id: "app_projects", key: "projects", name: "Projects", version: "0.1.0", icon: "folder", description: "Project planning with tasks, milestones, and records", join_policy: "invite_only", pending: false, message: "" },
@@ -851,7 +852,7 @@
       }
       if (!app) { host.innerHTML = ""; return; }
       const switcher = `<details class="popover switcher" data-popover><summary class="switcher-trigger"><span class="switcher-mark">${icon(app.icon, 14)}</span><span class="switcher-name">${esc(app.name)}</span>${icon("chevron-down", 14)}</summary><div class="menu popover-menu">${KNOWN_APPS().map((item) => `<a class="app-switcher-item" href="#/a/${item.slug}"><span class="switcher-mark">${icon(item.icon, 14)}</span><span class="switcher-copy"><span class="switcher-item-name">${esc(item.name)}</span><span class="switcher-sub">${esc(item.key)} · v${esc(item.version)}</span></span><span class="faint">${esc(item.role)}</span></a>`).join("")}<div class="menu-sep" role="separator"></div><a href="#/apps">All apps</a></div></details>`;
-      const actions = `<div class="sidebar-title-actions"><button type="button" class="icon-button small" data-action="${app.slug === 'pages' ? 'new-page' : app.slug === 'databases' ? 'new-db' : 'new-chat'}" aria-label="New ${app.slug === 'pages' ? 'page' : app.slug === 'databases' ? 'database' : 'chat'}" title="New ${app.slug === 'pages' ? 'page' : app.slug === 'databases' ? 'database' : 'chat'}">${icon("plus", 14)}</button><details class="popover" data-popover><summary class="icon-button small" aria-label="${esc(app.name)} actions" title="${esc(app.name)} actions">${icon("ellipsis", 14)}</summary><div class="menu popover-menu popover-menu-end"><a href="#/a/${app.slug}/settings">${icon("settings", 14)}<span>Settings</span></a><a href="#/a/${app.slug}/access">${icon("users", 14)}<span>Access</span></a><a href="#/a/${app.slug}/packages">${icon("layers", 14)}<span>Packages</span></a><a href="#/a/${app.slug}/trash">${icon("trash", 14)}<span>Trash</span></a></div></details></div>`;
+      const actions = `<div class="sidebar-title-actions"><button type="button" class="icon-button small" data-action="${app.slug === 'pages' ? 'new-page' : app.slug === 'databases' ? 'new-db' : app.slug === 'projects' ? 'new-project' : 'new-chat'}" aria-label="New ${app.slug === 'pages' ? 'page' : app.slug === 'databases' ? 'database' : app.slug === 'projects' ? 'project' : 'chat'}" title="New ${app.slug === 'pages' ? 'page' : app.slug === 'databases' ? 'database' : app.slug === 'projects' ? 'project' : 'chat'}">${icon("plus", 14)}</button><details class="popover" data-popover><summary class="icon-button small" aria-label="${esc(app.name)} actions" title="${esc(app.name)} actions">${icon("ellipsis", 14)}</summary><div class="menu popover-menu popover-menu-end"><a href="#/a/${app.slug}/settings">${icon("settings", 14)}<span>Settings</span></a><a href="#/a/${app.slug}/access">${icon("users", 14)}<span>Access</span></a><a href="#/a/${app.slug}/packages">${icon("layers", 14)}<span>Packages</span></a><a href="#/a/${app.slug}/trash">${icon("trash", 14)}<span>Trash</span></a></div></details></div>`;
       if (app.slug === "pages") {
         const tree = (parentId) => {
           const items = data.pages.filter((p) => (p.parentId || null) === parentId);
@@ -1290,6 +1291,13 @@
       else form = `<p class="muted">You were invited to join Polyglav Hub as a member.</p><div class="alert alert-success">Invitation for invited@example.com</div><form data-invite-form><div class="field"><label for="invite-name">Display name</label><input class="input" id="invite-name" type="text" required></div><div class="field"><label for="invite-password">Password</label><input class="input" id="invite-password" type="password" required></div><button class="button button-primary" type="submit">Accept invitation</button></form>`;
       return `<div class="auth-shell"><div class="auth-card"><div class="auth-brand">${LOGO}<span>Polyglav Hub</span></div><h1>${title}</h1>${form}<p class="muted" style="text-align:center">Demo · No credentials are sent</p></div></div>`;
     }
+    function renderProjectsLanding(app) {
+      const projects = [
+        { title: "Launch hub", description: "Prepare the self-hosted launch, protocols, and documentation.", status: "started", progress: 50 },
+        { title: "Customer onboarding", description: "Private onboarding plan shared with the delivery team.", status: "open", progress: 0 },
+      ];
+      return `<div class="page-header"><div class="page-header-copy"><h1>${esc(app.name)}</h1><p>${esc(app.description || "")}</p></div><div class="page-actions"><span class="badge">v${esc(app.version)}</span></div></div><div class="card-grid">${projects.map((project) => `<article class="app-card"><div class="app-card-header"><span class="app-card-icon">${icon("folder", 20)}</span><h2>${esc(project.title)}</h2></div><div class="app-card-body"><p>${esc(project.description)}</p></div><div class="app-card-footer"><span class="badge">${esc(project.status)}</span><span>${project.progress}%</span></div></article>`).join("")}</div>`;
+    }
     function renderGenericLanding(app) {
       return `<div class="page-header"><div class="page-header-copy"><h1>${esc(app.name)}</h1><p>${esc(app.description || "")}</p></div><div class="page-actions"><span class="badge">v${esc(app.version)}</span></div></div><div class="empty-state"><span class="app-card-icon">${icon(app.icon || "grid", 20)}</span><h2>${esc(app.name)}</h2><p class="muted">${esc(app.description || "This app is available in the demo workspace.")}</p></div>`;
     }
@@ -1304,7 +1312,7 @@
       if (r.name === "notifications") return renderNotices();
       if (r.name === "search") return renderSearch(r);
       if (r.name === "trash") return renderTrash(app);
-      if (r.name === "app") return app.slug === "pages" ? renderPageCards(app) : app.slug === "databases" ? renderDatabasesLanding(app) : app.slug === "polyglav" ? renderPolyglavLanding(app) : renderGenericLanding(app);
+      if (r.name === "app") return app.slug === "pages" ? renderPageCards(app) : app.slug === "databases" ? renderDatabasesLanding(app) : app.slug === "projects" ? renderProjectsLanding(app) : app.slug === "polyglav" ? renderPolyglavLanding(app) : renderGenericLanding(app);
       if (r.name === "app-settings") return renderAppSettings(app, r);
       if (r.name === "access") return renderAccess(app, r);
       if (r.name === "packages") return renderPackages(app, r);
@@ -1472,6 +1480,7 @@
         case "sign-out": ui.loggedIn = false; location.hash = "#/login"; break;
         case "new-page": { const p = { id: uid("p"), title: "Untitled", icon: "note", parentId: null, updated: "just now", version: "1.0", kind: "document", metadata: {}, blocks: [], comments: [], history: [{ id: uid("rev"), label: "1.0", major: true, at: "just now", summary: "Created page", snapshot: { title: "Untitled" } }] }; data.pages.push(p); location.hash = "#/a/pages/pages/" + p.id + "?new=1"; break; }
         case "new-db": { const db = { id: uid("db"), title: "Untitled database", icon: "database", description: "", attributes: [], views: [{ id: uid("v"), name: "All records", type: "table", openMode: "side", filters: [], sorts: [], hidden: [] }], records: [] }; data.databases.push(db); location.hash = "#/a/databases/databases/" + db.id; break; }
+        case "new-project": { location.hash = "#/a/projects"; toast("Project creation opens from the Projects landing form"); break; }
         case "new-chat": { const s = { id: uid("sess"), title: "New chat", updated: "just now", turns: [] }; data.polyglav.sessions.unshift(s); location.hash = "#/a/polyglav/chat/" + s.id; break; }
         case "page-title-edit": ui.editingPageTitle = dataset.id; render(); break;
         case "db-title-edit": ui.editingDbTitle = dataset.id; render(); break;
