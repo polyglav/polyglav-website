@@ -5,6 +5,7 @@
 - Added hosted install scripts at /cli/install.sh and /hub/install.sh
 - Added asset sync for the Hub and CLI SVG previews from their source repositories
 - Added a Hub curl install tab and documented both public installer URLs
+- Changed the CLI install command to use https://polyglav.com/cli/install.sh
 - Restored the CLI page to its original lightweight layout and labels
 - Removed the Demo from the CLI header
 - Changed the Hub eyebrow to Lightweight apps hub and removed hero descriptions

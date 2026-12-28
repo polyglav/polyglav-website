@@ -248,7 +248,7 @@ class SiteTests(unittest.TestCase):
             "Lightweight agent core",
             "Polyglav CLI is the engine you own and leave running.",
             "Zero dependencies",
-            RAW_INSTALL,
+            "https://polyglav.com/cli/install.sh",
             "One agent, many heads.<br>Dependency-free engine you own.",
             "Explore Polyglav Hub",
             "View on GitHub",
@@ -264,6 +264,7 @@ class SiteTests(unittest.TestCase):
             f'href="{RAW_INSTALL}"',
             "class=\"hero-copy\"",
             "install.sh <svg",
+            RAW_INSTALL,
         ):
             self.assertNotIn(absent, cli, absent)
         cta = cli[cli.index('<section class="cta">'):cli.index('</section>', cli.index('<section class="cta">'))]
@@ -277,6 +278,7 @@ class SiteTests(unittest.TestCase):
         for marker in ("db upgrade", "packages sync", "polyglav-hub serve", "POLYGLAV_HUB_SECRET_KEY"):
             self.assertIn(marker, root + "\n" + js, marker)
         self.assertIn("curl -fsSL https://polyglav.com/hub/install.sh | sh", js)
+        self.assertIn("curl -fsSL https://polyglav.com/cli/install.sh | sh", js)
 
     def test_public_copy_avoids_removed_terms(self) -> None:
         for path in ALL_HTML:
@@ -352,6 +354,7 @@ class SiteTests(unittest.TestCase):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("https://polyglav.com/cli/install.sh", readme)
         self.assertIn("https://polyglav.com/hub/install.sh", readme)
+        self.assertIn("https://raw.githubusercontent.com/polyglav/polyglav/refs/heads/main/install.sh", readme)
 
     def test_changelog_documents_releases(self) -> None:
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")

@@ -2,7 +2,7 @@
   var INSTALLS = {
     polyglav: {
       curl: {
-        cmd: 'curl -fsSL https://raw.githubusercontent.com/polyglav/polyglav/refs/heads/main/install.sh | sh',
+        cmd: 'curl -fsSL https://polyglav.com/cli/install.sh | sh',
         next: 'polyglav',
         note: 'Installs with uv or pipx when available, otherwise pip. Adds pip or Windows readline support when missing.'
       },

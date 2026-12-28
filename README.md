@@ -56,7 +56,7 @@ curl -fsSL https://polyglav.com/cli/install.sh | sh
 curl -fsSL https://polyglav.com/hub/install.sh | sh
 ```
 
-The CLI script mirrors `../replio/install.sh`; sync it after changes with:
+The CLI script mirrors `../replio/install.sh` (upstream: https://raw.githubusercontent.com/polyglav/polyglav/refs/heads/main/install.sh); sync it after changes with:
 
 ```bash
 ./scripts/sync-installers.sh
