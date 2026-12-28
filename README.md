@@ -13,6 +13,7 @@ Source for https://polyglav.com, the site for Polyglav Hub and the Polyglav CLI.
 - `hub/install.sh` - Hub installer served at https://polyglav.com/hub/install.sh
 - `scripts/sync-demo.sh` - copy `../hub/demo/index.html` into `demo/`
 - `scripts/sync-installers.sh` - copy `../replio/install.sh` into `cli/`
+- `scripts/sync-assets.sh` - sync `assets/polyglav-hub.svg` from the Hub repository and `assets/polyglav.svg` from the Polyglav repository (local sibling checkout or raw GitHub)
 - `scripts/capture-demo-shots.sh` - recapture the demo screenshots with headless Chrome and cwebp
 - `deploy/nginx.conf` - nginx server blocks for polyglav.com
 - `tests/test_site.py` - standard library checks for pages, links, demo, and metadata
@@ -35,6 +36,16 @@ python3 -m unittest discover -s tests -v
 ```
 
 The suite checks required pages and assets, internal links, metadata, image dimensions, external link attributes, the self-contained demo, the sync of `demo/index.html` with the sibling Hub repository when it is present, and the nginx redirects.
+
+## Assets
+
+The Hub preview SVG and the CLI terminal SVG are synced from their source repositories:
+
+```bash
+./scripts/sync-assets.sh
+```
+
+The script copies from `../hub/polyglav-hub.svg` and `../replio/polyglav.svg` when the sibling checkouts exist, and otherwise downloads from raw GitHub (`polyglav/polyglav-hub` and `polyglav/polyglav`).
 
 ## Installers
 

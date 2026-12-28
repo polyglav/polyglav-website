@@ -3,6 +3,7 @@
 ## v0.3.0 - 2026-12-27
 
 - Added hosted install scripts at /cli/install.sh and /hub/install.sh
+- Added asset sync for the Hub and CLI SVG previews from their source repositories
 - Added a Hub curl install tab and documented both public installer URLs
 - Restored the CLI page to its original lightweight layout and labels
 - Removed the Demo from the CLI header

@@ -62,7 +62,7 @@ class SiteTests(unittest.TestCase):
             self.assertTrue((ROOT / "assets" / "og" / name).is_file(), name)
         for name in ("hub-home", "hub-pages", "hub-databases", "hub-polyglav"):
             self.assertTrue((ROOT / "assets" / "shots" / f"{name}.webp").is_file(), name)
-        for name in ("sync-demo.sh", "sync-installers.sh", "capture-demo-shots.sh"):
+        for name in ("sync-demo.sh", "sync-installers.sh", "sync-assets.sh", "capture-demo-shots.sh"):
             script = ROOT / "scripts" / name
             self.assertTrue(script.is_file(), name)
             self.assertTrue(script.stat().st_mode & 0o111, name)
@@ -304,6 +304,24 @@ class SiteTests(unittest.TestCase):
         robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
         self.assertIn("Sitemap: https://polyglav.com/sitemap.xml", robots)
         self.assertIn("User-agent: *", robots)
+
+    def test_svg_assets_match_source_repositories(self) -> None:
+        hub_asset = ROOT / "assets" / "polyglav-hub.svg"
+        hub_source = ROOT.parent / "hub" / "polyglav-hub.svg"
+        cli_asset = ROOT / "assets" / "polyglav.svg"
+        cli_source = ROOT.parent / "replio" / "polyglav.svg"
+        if hub_source.is_file():
+            self.assertEqual(hub_asset.read_bytes(), hub_source.read_bytes())
+        if cli_source.is_file():
+            self.assertEqual(cli_asset.read_bytes(), cli_source.read_bytes())
+        script = (ROOT / "scripts" / "sync-assets.sh").read_text(encoding="utf-8")
+        for marker in (
+            "../hub/polyglav-hub.svg",
+            "../replio/polyglav.svg",
+            "https://raw.githubusercontent.com/polyglav/polyglav-hub/main/polyglav-hub.svg",
+            "https://raw.githubusercontent.com/polyglav/polyglav/main/polyglav.svg",
+        ):
+            self.assertIn(marker, script, marker)
 
     def test_installers_are_valid_and_synced(self) -> None:
         cli_installer = ROOT / "cli" / "install.sh"
