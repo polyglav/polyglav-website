@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.4.0 - 2026-12-29
+
+- Removed the border and background around the Polyglav Hub SVG preview
+- Fixed Demo links to use the site-hosted /demo/ path and open in a new tab
+- Increased body text sizes across both pages while keeping install hints compact
+- Top-aligned text in the equal split sections
+- Removed the Hub apps note, self-hosted strip, and post-install cards
+- Changed feature and step grids to two columns
+- Added the Polyglav Hub SVG preview to the CLI Hub section
+- Removed the frame around the Polyglav SVG and split both cross-link sections into equal halves
+- Updated tests
+
 ## v0.3.0 - 2026-12-27
 
 - Added hosted install scripts at /cli/install.sh and /hub/install.sh

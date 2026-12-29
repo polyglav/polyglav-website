@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEMO_URL = "https://polyglav.com/demo/"
+DEMO_URL = "/demo/"
 HUB_DOCS = "https://polyglav.github.io/polyglav-hub/"
 HUB_GITHUB = "https://github.com/polyglav/polyglav-hub"
 CLI_DOCS = "https://polyglav.github.io/polyglav/"
@@ -224,7 +224,7 @@ class SiteTests(unittest.TestCase):
             "hub-home.webp",
             "data-install=\"hub\"",
             "data-key=\"curl\"",
-            "After the first start",
+            "side-shot",
             "View on GitHub",
             "Read the docs",
         ):
@@ -239,6 +239,10 @@ class SiteTests(unittest.TestCase):
             "id=\"tour\"",
             "tour-btn",
             "data-copy=\"#engine-cli\"",
+            "All four are installed",
+            "SELF-HOSTED",
+            "After the first start",
+            "Configuration and docs",
         ):
             self.assertNotIn(absent, root, absent)
 
@@ -256,6 +260,8 @@ class SiteTests(unittest.TestCase):
             "data-player=\"polyglav\"",
             "data-scene=\"team\"",
             "data-scene=\"fleet\"",
+            "polyglav-hub.svg",
+            "side-shot",
         ):
             self.assertIn(marker, cli, marker)
         for absent in (
